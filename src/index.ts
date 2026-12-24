@@ -135,7 +135,16 @@ const CATEGORY_VALUE_LABELS: Record<string, Record<string, string>> = {
   motion: { true: "Mouvement détecté", false: "Aucun mouvement" },
   water_leak: { true: "Fuite d'eau", false: "Pas de fuite" },
   smoke: { true: "Fumée détectée", false: "Pas de fumée" },
-  appliance_state: { ready: "Prêt", running: "En marche", paused: "En pause" },
+  // The closed list of the core's cycle machine contract (sowel spec 246).
+  appliance_state: {
+    off: "Éteint",
+    ready: "Prêt",
+    running: "En marche",
+    paused: "En pause",
+    finished: "Terminé",
+    interrupted: "Interrompu",
+    failure: "En panne",
+  },
 };
 
 /** Labels keyed by data alias, for data whose category is `generic`. */

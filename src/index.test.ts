@@ -240,6 +240,10 @@ describe("watchLabel", () => {
   it("labels gate and appliance states", () => {
     expect(watchLabel("state", "open", "gate_state")).toBe("Ouvert");
     expect(watchLabel("state", "ready", "appliance_state")).toBe("Prêt");
+    expect(watchLabel("state", "off", "appliance_state")).toBe("Éteint");
+    expect(watchLabel("state", "finished", "appliance_state")).toBe("Terminé");
+    expect(watchLabel("state", "interrupted", "appliance_state")).toBe("Interrompu");
+    expect(watchLabel("state", "failure", "appliance_state")).toBe("En panne");
   });
   it("reads a stove fault code on a generic binding", () => {
     expect(watchLabel("stoveState", "error_A02", "generic")).toBe("Erreur A02");
