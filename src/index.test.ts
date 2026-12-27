@@ -233,6 +233,7 @@ describe("watchLabel", () => {
     expect(watchLabel("status", "offline", "ups_status")).toBe("Sortie coupée");
   });
   it("labels booleans by category, contacts reading false as open", () => {
+    expect(watchLabel("state", "false", "on_off_state")).toBe("Éteint");
     expect(watchLabel("state", "false", "light_state")).toBe("Éteint");
     expect(watchLabel("contact", "false", "contact_door")).toBe("Ouvert");
     expect(watchLabel("leak", "true", "water_leak")).toBe("Fuite d'eau");

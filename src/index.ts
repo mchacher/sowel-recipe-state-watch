@@ -131,6 +131,8 @@ const CATEGORY_VALUE_LABELS: Record<string, Record<string, string>> = {
   // Contact convention: false = open.
   contact_door: { false: "Ouvert", true: "Fermé" },
   contact_window: { false: "Ouvert", true: "Fermé" },
+  on_off_state: { true: "Allumé", false: "Éteint" },
+  // The same, before Sowel 1.109.0.
   light_state: { true: "Allumé", false: "Éteint" },
   motion: { true: "Mouvement détecté", false: "Aucun mouvement" },
   water_leak: { true: "Fuite d'eau", false: "Pas de fuite" },
