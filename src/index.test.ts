@@ -246,6 +246,17 @@ describe("watchLabel", () => {
     expect(watchLabel("state", "interrupted", "appliance_state")).toBe("Interrompu");
     expect(watchLabel("state", "failure", "appliance_state")).toBe("En panne");
   });
+  it("labels where an opening is, whatever the case, under the new name and the former ones", () => {
+    for (const category of ["opening_state", "gate_state", "cover_state"]) {
+      expect(watchLabel("state", "open", category)).toBe("Ouvert");
+      expect(watchLabel("state", "CLOSED", category)).toBe("Fermé");
+      expect(watchLabel("state", "PARTIAL", category)).toBe("Partiellement ouvert");
+      expect(watchLabel("state", "FAULT", category)).toBe("En défaut");
+      expect(watchLabel("state", "half_open", category)).toBe("state : half_open");
+    }
+    // Elsewhere, the case counts.
+    expect(watchLabel("state", "OFF", "appliance_state")).toBe("state : OFF");
+  });
   it("reads a stove fault code on a generic binding", () => {
     expect(watchLabel("stoveState", "error_A02", "generic")).toBe("Erreur A02");
     expect(watchLabel("stoveState", "off", "generic")).toBe("Éteint");
