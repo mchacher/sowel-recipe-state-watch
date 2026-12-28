@@ -111,6 +111,17 @@ export function isWithinWindow(nowMinutes: number, startMin: number, endMin: num
 // Summary — what this instance watches (sowel#1165)
 // ============================================================
 
+/** Where a gate, a door, a window or a pool cover is. Keys in lower case, see `watchLabel`. */
+const OPENING_LABELS: Record<string, string> = {
+  open: "Ouvert",
+  closed: "Fermé",
+  partial: "Partiellement ouvert",
+  opening: "En ouverture",
+  closing: "En fermeture",
+  fault: "En défaut",
+  unknown: "État inconnu",
+};
+
 /**
  * Readable labels for a watched value, keyed by the binding's data category,
  * then by the raw value as the recipe compares it (`String(value)`). They
@@ -127,7 +138,10 @@ const CATEGORY_VALUE_LABELS: Record<string, Record<string, string>> = {
     low_battery: "Batterie faible",
     offline: "Sortie coupée",
   },
-  gate_state: { open: "Ouvert", closed: "Fermé" },
+  opening_state: OPENING_LABELS,
+  // The same, before Sowel 1.110.0 (sowel spec 271).
+  gate_state: OPENING_LABELS,
+  cover_state: OPENING_LABELS,
   // Contact convention: false = open.
   contact_door: { false: "Ouvert", true: "Fermé" },
   contact_window: { false: "Ouvert", true: "Fermé" },
@@ -159,7 +173,10 @@ const ALIAS_VALUE_LABELS: Record<string, Record<string, string>> = {
  * or « state : ready » when the value has no known label.
  */
 export function watchLabel(dataKey: string, watchValue: string, category?: string): string {
-  const byCategory = category ? CATEGORY_VALUE_LABELS[category]?.[watchValue] : undefined;
+  const labels = category ? CATEGORY_VALUE_LABELS[category] : undefined;
+  // A gate says `open`, a pool cover `OPEN`: one word (sowel spec 271).
+  const byCategory =
+    labels === OPENING_LABELS ? labels[watchValue.trim().toLowerCase()] : labels?.[watchValue];
   if (byCategory) return byCategory;
   const byAlias = ALIAS_VALUE_LABELS[dataKey]?.[watchValue];
   if (byAlias) return byAlias;
